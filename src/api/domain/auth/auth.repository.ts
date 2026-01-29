@@ -2,18 +2,19 @@ import { HttpService } from "../../baseRepositories/api/http/axios/axios-http-se
 import { LoginRequest, LoginResponse } from "./auth.types";
 
 export class AuthRepository {
-    private static readonly ENDPOINT = "/auth/login";
+    private static readonly LOGIN_ENDPOINT = "/auth/login";
+    private static readonly VALIDATE_ENDPOINT = "/auth/verify";
 
     static async login(data: LoginRequest): Promise<LoginResponse> {
         return HttpService.postAsync({
-            endpoint: AuthRepository.ENDPOINT,
+            endpoint: AuthRepository.LOGIN_ENDPOINT,
             body: data,
         });
     }
 
     static async validate(): Promise<void> {
         return HttpService.getAsync({
-            endpoint: "/auth/verify",
+            endpoint: AuthRepository.VALIDATE_ENDPOINT,
         });
     }
 }

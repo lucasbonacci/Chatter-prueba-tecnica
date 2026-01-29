@@ -21,6 +21,7 @@ const MAPPING = {
   "settings.fill": "settings",
   "check.fill": "check",
   "send.fill": "send",
+  "rectangle.portrait.and.arrow.right": "logout",
 } as IconMapping;
 
 /**

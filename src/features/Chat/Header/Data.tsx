@@ -26,6 +26,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     justifyContent: "center",
     gap: 4,
+    flex: 1,
     width: "100%",
     backgroundColor: "transparent",
   },
