@@ -13,6 +13,11 @@ function Body({ onLoadMore, isLoadingMore }: BodyProps) {
   const events = useAppSelector(getSortedChatEvents);
 
 
+  const renderItem = React.useCallback(
+    ({ item }: { item: any }) => <Message key={item.id} id={item.id} />,
+    []
+  );
+
   return (
     <ImageBackground
       source={require("../../../assets/images/chat-bg-pattern.jpg")}
@@ -21,7 +26,7 @@ function Body({ onLoadMore, isLoadingMore }: BodyProps) {
     >
       <FlatList
         data={events}
-        renderItem={({ item }) => <Message key={item.id} id={item.id} />}
+        renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}

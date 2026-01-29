@@ -19,6 +19,11 @@ function Message(props: MessageProps) {
 
   const isReceived = !!isAutoResponse;
 
+  const date = React.useMemo(
+    () => new Date(timestamp ?? Date.now()),
+    [timestamp]
+  );
+
   return (
     <MessageProvider id={id}>
       <MessageView.Root isReceived={isReceived}>
@@ -29,7 +34,7 @@ function Message(props: MessageProps) {
         <MessageView.BottomComposer
           icon={"check.fill"}
           isReceived={isReceived}
-          timestamp={new Date(timestamp ?? Date.now())}
+          timestamp={date}
         />
       </MessageView.Root>
     </MessageProvider>
