@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 
+import { useRouter } from "expo-router";
 import {
+  ActivityIndicator,
+  Alert,
   Image,
   ImageBackground,
   StyleSheet,
@@ -11,10 +14,33 @@ import logoSource from "../../assets/images/logo_chatter_color_2.png";
 import { Text } from "../../components/Text/Text";
 import { ThemedView } from "../../components/ThemedView/ThemedView";
 import { Color } from "../../constants/colors";
+import { useLogin } from "./hooks/useLogin";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  const router = useRouter();
+  const { mutate, isPending } = useLogin();
+
+  const handleLogin = () => {
+    if (!username || !password) {
+      Alert.alert("Error", "Por favor ingrese usuario y contraseña");
+      return;
+    }
+
+    mutate(
+      { username, password },
+      {
+        onSuccess: () => {
+          router.replace("/chat");
+        },
+        onError: (error) => {
+          Alert.alert("Error", error.message || "Credenciales inválidas");
+        },
+      }
+    );
+  };
 
   return (
     <ThemedView style={styles.container}>
@@ -43,8 +69,16 @@ function Login() {
             secureTextEntry
           />
 
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Iniciar sesión</Text>
+          <TouchableOpacity
+            style={[styles.button, isPending && styles.buttonDisabled]}
+            onPress={handleLogin}
+            disabled={isPending}
+          >
+            {isPending ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Iniciar sesión</Text>
+            )}
           </TouchableOpacity>
         </ThemedView>
       </ImageBackground>
@@ -102,6 +136,9 @@ const styles = StyleSheet.create({
     padding: 15,
     backgroundColor: Color.PRIMARY_300,
     borderRadius: 16,
+  },
+  buttonDisabled: {
+    opacity: 0.7,
   },
   buttonText: {
     color: "#fff",

@@ -5,6 +5,7 @@ import {
 } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
@@ -14,6 +15,8 @@ import { BaseError } from "../api/errors/BaseError";
 import { useColorScheme } from "../hooks/useColorSchemeWeb";
 import { store } from "../redux/store";
 import SocketProvider from "./socketProvider";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
