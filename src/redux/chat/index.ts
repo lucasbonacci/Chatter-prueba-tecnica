@@ -13,7 +13,10 @@ export const chatsSlice = createSlice({
 
 export const {
   setChatEvents,
+  upsertChatEvents,
   setChatPagination,
   setMessageInput,
   setAddEvent,
 } = chatsSlice.actions;
+
+export * from "./chat.selector";

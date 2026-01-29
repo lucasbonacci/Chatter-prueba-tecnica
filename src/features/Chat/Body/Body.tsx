@@ -1,15 +1,17 @@
 import React from "react";
-import { FlatList, ImageBackground, StyleSheet } from "react-native";
-import { getChatEvents } from "../../../redux/chat/chat.selector";
+import { ActivityIndicator, FlatList, ImageBackground, StyleSheet, View } from "react-native";
+import { getSortedChatEvents } from "../../../redux/chat/chat.selector";
 import { useAppSelector } from "../../../redux/hooks";
 import Message from "./Message/Message";
 
-function Body() {
-  const events = useAppSelector(getChatEvents);
+interface BodyProps {
+  onLoadMore: () => void;
+  isLoadingMore: boolean;
+}
 
-  const e = Object.values(events || {}).sort(
-    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
-  );
+function Body({ onLoadMore, isLoadingMore }: BodyProps) {
+  const events = useAppSelector(getSortedChatEvents);
+
 
   return (
     <ImageBackground
@@ -18,13 +20,26 @@ function Body() {
       resizeMode="repeat"
     >
       <FlatList
-        data={e}
+        data={events}
         renderItem={({ item }) => <Message key={item.id} id={item.id} />}
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         inverted
         overScrollMode="never"
+        onEndReached={onLoadMore}
+        onEndReachedThreshold={0.2}
+        ListFooterComponent={
+          isLoadingMore ? (
+            <View style={styles.loaderContainer}>
+              <ActivityIndicator size="small" color="#999" />
+            </View>
+          ) : null
+        }
+        initialNumToRender={15}
+        maxToRenderPerBatch={10}
+        windowSize={10}
+        removeClippedSubviews={true}
       />
     </ImageBackground>
   );
@@ -43,5 +58,9 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     paddingVertical: 16,
     paddingHorizontal: 8,
+  },
+  loaderContainer: {
+    paddingVertical: 10,
+    alignItems: "center",
   },
 });

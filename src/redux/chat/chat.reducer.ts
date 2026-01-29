@@ -19,6 +19,19 @@ export const chatReducers = {
     }
   },
 
+  upsertChatEvents: (state: ChatsSlice, action: PayloadAction<Message[]>) => {
+    if (state.chatEvents) {
+      action.payload.forEach((message) => {
+        state.chatEvents![message.id] = message;
+      });
+    } else {
+      state.chatEvents = action.payload.reduce((acc, message) => {
+        acc[message.id] = message;
+        return acc;
+      }, {} as Record<string, Message>);
+    }
+  },
+
   setChatPagination: (
     state: ChatsSlice,
     action: PayloadAction<Pagination | undefined>
