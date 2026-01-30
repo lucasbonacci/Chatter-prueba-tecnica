@@ -1,6 +1,6 @@
-import HttpResponse from './HttpResponse';
 import { AbortClass } from '../classes/AbortClass';
 import { HttpProgressEvent } from './HttpProgressEvent';
+import HttpResponse from './HttpResponse';
 
 export interface RequestData<T = any> {
   endpoint: string;
@@ -14,6 +14,8 @@ export interface RequestData<T = any> {
   abort?: AbortClass;
 
   handleUploadProgress?: HttpProgressEvent;
+
+  isMultipart?: boolean;
 }
 
 export type Params = Record<string, any>;

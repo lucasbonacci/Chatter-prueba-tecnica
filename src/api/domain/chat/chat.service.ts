@@ -24,4 +24,15 @@ export default class ChatService {
 
     return message;
   }
+
+  public async sendImageMessage(image: {
+    uri: string;
+    type: string;
+    name: string;
+  }): Promise<SendMessageResponse> {
+    const message =
+      await this.chatRepository.sendImageMessage<SendMessageResponse>(image);
+
+    return message;
+  }
 }

@@ -29,9 +29,23 @@ export default class ChatRepository extends ApiRepository {
     return HttpService.postAsync(data);
   }
 
-  public async sendImageMessage<T>(): Promise<T> {
+  public async sendImageMessage<T>(image: {
+    uri: string;
+    type: string;
+    name: string;
+  }): Promise<T> {
+    const formData = new FormData();
+    // @ts-ignore
+    formData.append("image", {
+      uri: image.uri,
+      type: image.type,
+      name: image.name,
+    });
+
     const data: RequestData = {
-      endpoint: `${this.endpoint}/send-text`,
+      endpoint: `${this.endpoint}/send-image`,
+      body: formData,
+      isMultipart: true,
     };
 
     return HttpService.postAsync(data);

@@ -33,7 +33,9 @@ export class HttpService {
     requestAsync: HttpRequest,
     data: RequestData
   ) {
-    data.headers = data.headers ?? { "Content-Type": ContentType.JSON };
+    data.headers = data.headers ?? {
+      "Content-Type": data.isMultipart ? ContentType.FORMDATA : ContentType.JSON,
+    };
     data.params = data.params ?? {};
     data.body = data.body ?? {};
 

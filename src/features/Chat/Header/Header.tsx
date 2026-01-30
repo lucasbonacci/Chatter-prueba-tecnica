@@ -22,7 +22,7 @@ function Header() {
     <ThemedView
       style={[
         styles.headerContainer,
-        { paddingTop: insets.top + 8, height: 80 + insets.top },
+        { height: 80 },
       ]}
     >
       <Avatar />

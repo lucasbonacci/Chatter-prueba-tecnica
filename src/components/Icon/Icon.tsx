@@ -22,6 +22,9 @@ const MAPPING = {
   "check.fill": "check",
   "send.fill": "send",
   "rectangle.portrait.and.arrow.right": "logout",
+  "xmark": "close",
+  "trash.fill": "delete",
+  "arrow.triangle.2.circlepath": "flip-camera-ios",
 } as IconMapping;
 
 /**
