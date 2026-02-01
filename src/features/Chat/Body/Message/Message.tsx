@@ -1,6 +1,6 @@
 import React from "react";
 
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 import * as MessageView from "../../../../components/MessageView/MessageView";
 import { getChatEventPropertyById } from "../../../../redux/chat/chat.selector";
 import { useAppSelector } from "../../../../redux/hooks";
@@ -30,7 +30,7 @@ function Message(props: MessageProps) {
   return (
     <MessageProvider id={id}>
       <MessageView.Root isReceived={isReceived}>
-        <View style={styles.messageContent}>
+        <View className="px-[6px] w-full content-start">
           {type === "image" ? <ImageLayout /> : <Regular />}
         </View>
 
@@ -45,11 +45,3 @@ function Message(props: MessageProps) {
 }
 
 export default React.memo(Message);
-
-const styles = StyleSheet.create({
-  messageContent: {
-    paddingHorizontal: 6,
-    width: "100%",
-    alignContent: "flex-start",
-  },
-});

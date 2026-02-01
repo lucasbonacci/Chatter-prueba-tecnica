@@ -19,7 +19,7 @@ function Regular() {
   const color = getMessageTextColor(isReceived);
 
   return (
-    <Text type="default" lightColor={color}>
+    <Text type="default" lightColor={color} darkColor={color}>
       {text}
     </Text>
   );

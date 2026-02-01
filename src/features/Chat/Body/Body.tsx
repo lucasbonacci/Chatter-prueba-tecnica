@@ -1,5 +1,5 @@
 import React from "react";
-import { ActivityIndicator, FlatList, ImageBackground, StyleSheet, View } from "react-native";
+import { ActivityIndicator, FlatList, ImageBackground, View } from "react-native";
 import { getSortedChatEvents } from "../../../redux/chat/chat.selector";
 import { useAppSelector } from "../../../redux/hooks";
 import Message from "./Message/Message";
@@ -21,14 +21,14 @@ function Body({ onLoadMore, isLoadingMore }: BodyProps) {
   return (
     <ImageBackground
       source={require("../../../assets/images/chat-bg-pattern.jpg")}
-      style={styles.bodyContainer}
+      className="flex-1 w-full"
       resizeMode="repeat"
     >
       <FlatList
         data={events}
         renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerClassName="flex-col gap-2 flex-grow py-4 px-2"
         showsVerticalScrollIndicator={false}
         inverted
         overScrollMode="never"
@@ -36,7 +36,7 @@ function Body({ onLoadMore, isLoadingMore }: BodyProps) {
         onEndReachedThreshold={0.2}
         ListFooterComponent={
           isLoadingMore ? (
-            <View style={styles.loaderContainer}>
+            <View className="py-[10px] items-center">
               <ActivityIndicator size="small" color="#999" />
             </View>
           ) : null
@@ -51,21 +51,3 @@ function Body({ onLoadMore, isLoadingMore }: BodyProps) {
 }
 
 export default React.memo(Body);
-
-const styles = StyleSheet.create({
-  bodyContainer: {
-    flex: 1,
-    width: "100%",
-  },
-  scrollContent: {
-    flexDirection: "column",
-    gap: 8,
-    flexGrow: 1,
-    paddingVertical: 16,
-    paddingHorizontal: 8,
-  },
-  loaderContainer: {
-    paddingVertical: 10,
-    alignItems: "center",
-  },
-});

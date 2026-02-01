@@ -1,11 +1,9 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet, TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AuthService } from "../../../api/domain/auth/auth.service";
 import { Icon } from "../../../components/Icon/Icon";
-import { ThemedView } from "../../../components/ThemedView/ThemedView";
-import { Color } from "../../../constants/colors";
 import Avatar from "./Avatar";
 import Data from "./Data";
 
@@ -19,42 +17,22 @@ function Header() {
   };
 
   return (
-    <ThemedView
-      style={[
-        styles.headerContainer,
-        { height: 80 },
-      ]}
+    <View
+      className="flex-row items-center gap-[15px] w-full bg-primary-500 h-[80px] px-4 py-2"
     >
       <Avatar />
 
       <Data />
 
-      <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
+      <TouchableOpacity onPress={handleLogout} className="ml-auto p-2">
         <Icon
           name="rectangle.portrait.and.arrow.right"
           size={24}
           color="#FFF"
         />
       </TouchableOpacity>
-    </ThemedView>
+    </View>
   );
 }
 
 export default React.memo(Header);
-
-const styles = StyleSheet.create({
-  headerContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 15,
-    width: "100%",
-    backgroundColor: Color.PRIMARY_500,
-    height: 80,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-  },
-  logoutButton: {
-    marginLeft: "auto",
-    padding: 8,
-  },
-});

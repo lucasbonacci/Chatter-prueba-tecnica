@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect } from "react";
-import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
+import { KeyboardAvoidingView, Platform } from "react-native";
 
 import { Message } from "../../api/domain/chat/chat.types";
 import Paginated from "../../api/types/paginated";
@@ -61,9 +61,9 @@ export default function Chat() {
   const isInitialLoading = isPending && !chatEvents;
 
   return (
-    <ThemedView style={styles.container}>
+    <ThemedView className="flex-1">
       <KeyboardAvoidingView
-        style={styles.keyboardAvoidingView}
+        className="flex-1"
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         keyboardVerticalOffset={Platform.OS === "ios" ? 100 : 0}
       >
@@ -80,12 +80,3 @@ export default function Chat() {
     </ThemedView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  keyboardAvoidingView: {
-    flex: 1,
-  },
-});

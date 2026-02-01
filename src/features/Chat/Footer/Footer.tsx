@@ -2,12 +2,11 @@ import { Ionicons } from "@expo/vector-icons";
 import React, { useCallback, useState } from "react";
 import {
   Modal,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   TouchableWithoutFeedback,
-  View,
+  View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SendMessageResponse } from "../../../api/domain/chat/chat.types";
@@ -62,7 +61,7 @@ function Footer() {
     disabled?: boolean;
   }) => (
     <TouchableOpacity
-      style={[styles.actionSheetItem, disabled && styles.disabledItem]}
+      className={`flex-row items-center py-[15px] border-b border-gray-100 dark:border-gray-800 ${disabled ? "opacity-60" : ""}`}
       onPress={!disabled ? onPress : undefined}
     >
       <Ionicons
@@ -70,7 +69,7 @@ function Footer() {
         size={24}
         color={disabled ? "#aaa" : "#007AFF"}
       />
-      <Text style={[styles.actionSheetText, disabled && styles.disabledText]}>
+      <Text className={`text-lg ml-[15px] text-[#333] dark:text-white ${disabled ? "text-[#aaa] dark:text-gray-500" : ""}`}>
         {label}
       </Text>
     </TouchableOpacity>
@@ -78,20 +77,22 @@ function Footer() {
 
   return (
     <ThemedView
-      style={[styles.footerContainer, { paddingBottom: insets.bottom }]}
+      className="border-t flex-row w-full gap-[10px] items-center justify-center border-[#ccc] px-[15px] py-3 min-h-[70px]"
+      style={{ paddingBottom: insets.bottom }}
     >
       <TouchableOpacity
         onPress={() => setActionSheetVisible(true)}
-        style={styles.attachmentButton}
+        className="p-[5px]"
       >
         <Ionicons name="add" size={28} color="#007AFF" />
       </TouchableOpacity>
 
       <TextInput
-        style={styles.textInput}
+        className="border flex-1 border-[#ddd] rounded-[20px] px-3 py-2 text-base leading-[22px] bg-white min-h-[40px] max-h-[110px] text-black"
         value={message}
         onChangeText={onChangeText}
         placeholder="Escribe un mensaje..."
+        placeholderTextColor="#999"
         multiline
         numberOfLines={4}
         maxLength={1000}
@@ -108,9 +109,12 @@ function Footer() {
         onRequestClose={() => setActionSheetVisible(false)}
       >
         <TouchableWithoutFeedback onPress={() => setActionSheetVisible(false)}>
-          <View style={styles.modalOverlay} />
+          <View className="flex-1 bg-black/50" />
         </TouchableWithoutFeedback>
-        <View style={[styles.actionSheet, { paddingBottom: insets.bottom + 20 }]}>
+        <View
+          className="bg-white dark:bg-[#1c1c1e] rounded-t-[20px] p-5 absolute bottom-0 w-full"
+          style={{ paddingBottom: insets.bottom + 20 }}
+        >
           <ActionSheetItem label="Cámara" icon="camera" onPress={openCamera} />
           <ActionSheetItem
             label="Fototeca"
@@ -140,67 +144,3 @@ function Footer() {
 }
 
 export default React.memo(Footer);
-
-const styles = StyleSheet.create({
-  footerContainer: {
-    borderTopWidth: 1,
-    flexDirection: "row",
-    width: "100%",
-    gap: 10,
-    alignItems: "center",
-    justifyContent: "center",
-    borderTopColor: "#ccc",
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-    minHeight: 70,
-  },
-  textInput: {
-    borderWidth: 1,
-    flex: 1,
-    borderColor: "#ddd",
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingTop: 8,
-    paddingBottom: 8,
-    fontSize: 16,
-    lineHeight: 22,
-    backgroundColor: "#fff",
-    minHeight: 40,
-    maxHeight: 110,
-    textAlignVertical: "top",
-  },
-  attachmentButton: {
-    padding: 5,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-  },
-  actionSheet: {
-    backgroundColor: "white",
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    padding: 20,
-    position: "absolute",
-    bottom: 0,
-    width: "100%",
-  },
-  actionSheetItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 15,
-    borderBottomWidth: 1,
-    borderBottomColor: "#eee",
-  },
-  actionSheetText: {
-    fontSize: 18,
-    marginLeft: 15,
-    color: "#333",
-  },
-  disabledItem: {
-    opacity: 0.6,
-  },
-  disabledText: {
-    color: "#aaa",
-  },
-});

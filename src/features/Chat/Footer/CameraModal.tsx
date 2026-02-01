@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import {
     ActivityIndicator,
     Modal,
-    StyleSheet,
     Text,
     TouchableOpacity,
-    View,
+    View
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "../../../components/Icon/Icon";
@@ -38,15 +37,15 @@ export default function CameraModal({
     if (!permission.granted) {
         return (
             <Modal visible={visible} animationType="slide">
-                <View style={styles.permissionContainer}>
-                    <Text style={styles.message}>
+                <View className="flex-1 bg-black justify-center items-center p-5">
+                    <Text className="text-center pb-2.5 text-white">
                         We need your permission to show the camera
                     </Text>
-                    <TouchableOpacity onPress={requestPermission} style={styles.button}>
-                        <Text style={styles.text}>Grant Permission</Text>
+                    <TouchableOpacity onPress={requestPermission} className="items-center bg-[#2196F3] p-2.5 rounded-[5px] m-2.5">
+                        <Text className="text-white text-base">Grant Permission</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                        <Text style={styles.text}>Close</Text>
+                    <TouchableOpacity onPress={onClose} className="items-center p-2.5 mt-5">
+                        <Text className="text-white text-base">Close</Text>
                     </TouchableOpacity>
                 </View>
             </Modal>
@@ -98,41 +97,41 @@ export default function CameraModal({
 
     return (
         <Modal visible={visible} animationType="slide" onRequestClose={handleClose}>
-            <View style={[styles.container, { paddingTop: insets.top }]}>
+            <View className="flex-1 bg-black" style={{ paddingTop: insets.top }}>
                 {photo ? (
-                    <View style={styles.previewContainer}>
-                        <Image source={{ uri: photo }} style={styles.preview} />
-                        <View style={styles.previewHeader}>
-                            <TouchableOpacity onPress={handleClose} style={styles.closeIconContainer}>
+                    <View className="flex-1">
+                        <Image source={{ uri: photo }} style={{ flex: 1 }} />
+                        <View className="absolute top-5 left-5 z-10">
+                            <TouchableOpacity onPress={handleClose} className="w-10 h-10 rounded-full bg-black/50 justify-center items-center">
                                 <Icon name="xmark" size={24} color="white" />
                             </TouchableOpacity>
                         </View>
-                        <View style={styles.previewControls}>
-                            <TouchableOpacity onPress={handleRetake} style={styles.controlBtn}>
+                        <View className="absolute bottom-[30px] left-0 right-0 flex-row justify-between items-center px-10 pb-5">
+                            <TouchableOpacity onPress={handleRetake} className="p-2.5">
                                 <Icon name="trash.fill" size={30} color="white" />
                             </TouchableOpacity>
-                            <TouchableOpacity onPress={handleSend} style={styles.sendButton}>
+                            <TouchableOpacity onPress={handleSend} className="bg-[#007AFF] w-[60px] h-[60px] rounded-[30px] justify-center items-center shadow-lg shadow-black/30">
                                 <Icon name="paperplane.fill" size={24} color="white" />
                             </TouchableOpacity>
                         </View>
                     </View>
                 ) : (
-                    <View style={styles.cameraContainer}>
-                        <CameraView style={styles.camera} facing={facing} ref={cameraRef} />
-                        <View style={styles.cameraControls}>
-                            <TouchableOpacity onPress={handleClose} style={styles.closeIconContainer}>
+                    <View className="flex-1 relative">
+                        <CameraView style={{ flex: 1 }} facing={facing} ref={cameraRef} />
+                        <View className="absolute inset-0 justify-between p-5">
+                            <TouchableOpacity onPress={handleClose} className="w-10 h-10 rounded-full bg-black/50 justify-center items-center">
                                 <Icon name="xmark" size={24} color="white" />
                             </TouchableOpacity>
-                            <View style={styles.bottomControls}>
+                            <View className="flex-row justify-between items-center mb-[30px]">
                                 <TouchableOpacity
                                     onPress={toggleCameraFacing}
-                                    style={styles.iconButton}
+                                    className="p-2.5"
                                 >
                                     <Icon name="arrow.triangle.2.circlepath" size={30} color="white" />
                                 </TouchableOpacity>
                                 <TouchableOpacity
                                     onPress={takePicture}
-                                    style={styles.captureButton}
+                                    className="w-[70px] h-[70px] rounded-[35px] bg-white/30 border-4 border-white justify-center items-center"
                                     disabled={loading}
                                 >
                                     {loading && <ActivityIndicator color="#fff" />}
@@ -147,120 +146,4 @@ export default function CameraModal({
     );
 }
 
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: "black",
-    },
-    permissionContainer: {
-        flex: 1,
-        backgroundColor: "black",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: 20,
-    },
 
-    message: {
-        textAlign: "center",
-        paddingBottom: 10,
-        color: "white",
-    },
-    cameraContainer: {
-        flex: 1,
-        position: 'relative',
-    },
-    camera: {
-        flex: 1,
-    },
-    cameraControls: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        justifyContent: "space-between",
-        padding: 20,
-    },
-    bottomControls: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: 30,
-    },
-    captureButton: {
-        width: 70,
-        height: 70,
-        borderRadius: 35,
-        backgroundColor: "rgba(255,255,255,0.3)",
-        borderWidth: 4,
-        borderColor: "white",
-        justifyContent: "center",
-        alignItems: "center",
-    },
-    iconButton: {
-        padding: 10,
-    },
-    closeIconContainer: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: "rgba(0,0,0,0.5)",
-        justifyContent: "center",
-        alignItems: "center",
-    },
-    button: {
-        alignItems: "center",
-        backgroundColor: "#2196F3",
-        padding: 10,
-        borderRadius: 5,
-        margin: 10,
-    },
-    closeButton: {
-        alignItems: "center",
-        padding: 10,
-        marginTop: 20,
-    },
-    text: {
-        color: "white",
-        fontSize: 16,
-    },
-    previewContainer: {
-        flex: 1,
-    },
-    preview: {
-        flex: 1,
-    },
-    previewHeader: {
-        position: "absolute",
-        top: 20,
-        left: 20,
-        zIndex: 1,
-    },
-    previewControls: {
-        position: "absolute",
-        bottom: 30,
-        left: 0,
-        right: 0,
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        paddingHorizontal: 40,
-        paddingBottom: 20,
-    },
-    sendButton: {
-        backgroundColor: "#007AFF",
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        justifyContent: "center",
-        alignItems: "center",
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 3,
-        elevation: 5,
-    },
-    controlBtn: {
-        padding: 10,
-    },
-});
