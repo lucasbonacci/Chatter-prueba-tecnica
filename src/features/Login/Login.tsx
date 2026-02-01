@@ -35,9 +35,6 @@ function Login() {
         onSuccess: () => {
           router.replace("/chat");
         },
-        onError: (error) => {
-          Alert.alert("Error", error.message || "Credenciales inválidas");
-        },
       }
     );
   };

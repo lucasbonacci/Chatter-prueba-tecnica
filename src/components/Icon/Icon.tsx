@@ -25,6 +25,7 @@ const MAPPING = {
   "xmark": "close",
   "trash.fill": "delete",
   "arrow.triangle.2.circlepath": "flip-camera-ios",
+  "checkmark.circle.fill": "check-circle",
 } as IconMapping;
 
 /**

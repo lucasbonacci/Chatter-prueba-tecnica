@@ -12,8 +12,10 @@ import "react-native-reanimated";
 import { Provider } from "react-redux";
 import { HttpStatusCode } from "../api/baseRepositories/api/http/constants";
 import { BaseError } from "../api/errors/BaseError";
+import { NotificationToast } from "../components/Notification/NotificationToast";
 import { useColorScheme } from "../hooks/useColorSchemeWeb";
 import { store } from "../redux/store";
+import { NotificationService } from "../utils/notificationRef";
 import SocketProvider from "./socketProvider";
 
 SplashScreen.preventAutoHideAsync();
@@ -27,12 +29,12 @@ export default function RootLayout() {
 
   const defaultOnError = (error: BaseError) => {
     if (error) {
-      const { status } = error;
+      const { status, message } = error;
       if (status === HttpStatusCode.UNAUTHORIZED) {
         return clearStorage();
       }
 
-      // NOTE: Handle other global errors here, f.e.g. show a toast notification
+      NotificationService.show(message || "An unexpected error occurred");
     }
   };
 
@@ -62,6 +64,7 @@ export default function RootLayout() {
               </Stack>
 
               <StatusBar style="light" />
+              <NotificationToast />
             </GestureHandlerRootView>
           </SocketProvider>
         </ThemeProvider>
