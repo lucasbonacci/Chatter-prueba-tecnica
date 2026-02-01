@@ -11,6 +11,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
 import { Provider } from "react-redux";
 import { HttpStatusCode } from "../api/baseRepositories/api/http/constants";
+import { AuthService } from "../api/domain/auth/auth.service";
 import { BaseError } from "../api/errors/BaseError";
 import { NotificationToast } from "../components/Notification/NotificationToast";
 import { useColorScheme } from "../hooks/useColorSchemeWeb";
@@ -23,15 +24,11 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
-  const clearStorage = async () => {
-    // NOTE: Clear any stored data, e.g., AsyncStorage, Redux store, etc.
-  };
-
   const defaultOnError = (error: BaseError) => {
     if (error) {
       const { status, message } = error;
       if (status === HttpStatusCode.UNAUTHORIZED) {
-        return clearStorage();
+        return AuthService.clearAuth();
       }
 
       NotificationService.show(message || "An unexpected error occurred");

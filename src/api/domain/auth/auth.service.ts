@@ -21,6 +21,11 @@ export class AuthService {
         await TokenStorageService.removeToken();
     }
 
+    static async clearAuth(): Promise<void> {
+        await TokenStorageService.removeToken();
+        // NOTE: Add any other cleanup here (e.g., Redux store reset, AsyncStorage clear, etc.)
+    }
+
     static async validateToken(): Promise<boolean> {
         try {
             const token = await AuthService.getToken();
@@ -29,7 +34,7 @@ export class AuthService {
             await AuthRepository.validate();
             return true;
         } catch (error) {
-            await AuthService.removeToken();
+            await AuthService.clearAuth();
             return false;
         }
     }
