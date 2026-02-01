@@ -10,10 +10,12 @@ import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
 import { Provider } from "react-redux";
+import "../../global.css";
 import { HttpStatusCode } from "../api/baseRepositories/api/http/constants";
 import { AuthService } from "../api/domain/auth/auth.service";
 import { BaseError } from "../api/errors/BaseError";
 import { NotificationToast } from "../components/Notification/NotificationToast";
+import { ThemeProvider as NativeWindThemeProvider } from "../contexts/ThemeContext";
 import { useColorScheme } from "../hooks/useColorSchemeWeb";
 import { store } from "../redux/store";
 import { NotificationService } from "../utils/notificationRef";
@@ -51,20 +53,22 @@ export default function RootLayout() {
   return (
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-          <SocketProvider>
-            <GestureHandlerRootView>
-              <Stack>
-                <Stack.Screen name="index" options={{ headerShown: false }} />
-              </Stack>
+        <NativeWindThemeProvider>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+          >
+            <SocketProvider>
+              <GestureHandlerRootView>
+                <Stack>
+                  <Stack.Screen name="index" options={{ headerShown: false }} />
+                </Stack>
 
-              <StatusBar style="light" />
-              <NotificationToast />
-            </GestureHandlerRootView>
-          </SocketProvider>
-        </ThemeProvider>
+                <StatusBar style="auto" />
+                <NotificationToast />
+              </GestureHandlerRootView>
+            </SocketProvider>
+          </ThemeProvider>
+        </NativeWindThemeProvider>
       </QueryClientProvider>
     </Provider>
   );
