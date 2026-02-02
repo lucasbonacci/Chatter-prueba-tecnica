@@ -6,7 +6,7 @@ export interface QuerySettings {
   disableGlobalError?: boolean;
 }
 
-export interface UseQueryOptions<TData = unknown, TError = any>
+export interface UseAppMutationOptions<TData = unknown, TError = any>
   extends QuerySettings {
   onSuccess?: (data: TData) => void;
 
@@ -15,25 +15,25 @@ export interface UseQueryOptions<TData = unknown, TError = any>
   onSettled?: () => void;
 }
 
-interface UseQueryConfig<TData = unknown, TVariables = unknown> {
-  fetchFn: (opts: TVariables) => Promise<TData>;
+interface UseAppMutationConfig<TData = unknown, TVariables = unknown> {
+  mutationFn: (opts: TVariables) => Promise<TData>;
 }
 
-export default function useQuery<
+export default function useAppMutation<
   TData = unknown,
   TError = any,
   TVariables = unknown
 >(
-  config: UseQueryConfig<TData, TVariables>,
-  options?: UseQueryOptions<TData, TError>
+  config: UseAppMutationConfig<TData, TVariables>,
+  options?: UseAppMutationOptions<TData, TError>
 ) {
-  const { fetchFn } = config;
+  const { mutationFn } = config;
 
   const { disableGlobalError, ...restOpts } = options ?? {};
 
   const opts = disableGlobalError
-    ? { onError: () => {}, ...(restOpts ?? {}) }
+    ? { onError: () => { }, ...(restOpts ?? {}) }
     : restOpts;
 
-  return useMutation({ mutationFn: fetchFn, ...(opts ?? {}) });
+  return useMutation({ mutationFn, ...(opts ?? {}) });
 }

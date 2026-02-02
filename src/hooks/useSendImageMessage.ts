@@ -1,17 +1,17 @@
 import { useCallback } from "react";
 
 import ChatService from "../api/domain/chat/chat.service";
-import useQuery from "./useQuery";
+import useAppMutation from "./useAppMutation";
 
 const chatService = new ChatService();
 
 export const useSendImageMessage = () => {
-    const get = useCallback(
+    const send = useCallback(
         async (image: { uri: string; type: string; name: string }) => {
             return chatService.sendImageMessage(image);
         },
         []
     );
 
-    return useQuery({ fetchFn: get });
+    return useAppMutation({ mutationFn: send });
 };
