@@ -139,3 +139,28 @@ Para entregar la evaluación, deberás comprimir la solución en un archivo `.zi
 No existe una única forma correcta de resolver el desafío. Se valoran especialmente las soluciones simples, claras y bien razonadas, por sobre implementaciones innecesariamente complejas.
 
 Desde el equipo de Torem te deseamos mucha suerte! 🍀
+
+---
+
+## Resolución del Desafío
+
+### Decisiones Técnicas Relevantes
+
+*   **Gestión de Estado y Data Fetching**: Se migró de una implementación manual con Redux a **React Query (TanStack Query)**. Esto simplificó drásticamente el manejo de caché, estados de carga/error y la paginación (infinite scroll) en el chat, eliminando la necesidad de gestionar manualmente el estado global para datos efímeros del servidor.
+*   **Seguridad y Persistencia (SecureStore)**: Se implementó la persistencia del token de sesión utilizando `expo-secure-store` en lugar de mantenerlo en el store de Redux o Async Storage. Esto garantiza que las credenciales sensibles estén encriptadas en el dispositivo y desacopladas del estado global de la UI, mejorando la seguridad y previniendo accesos no intencionados.
+*   **Estilos con NativeWind**: Se adoptó **NativeWind (Tailwind CSS)** para estandarizar los estilos, mejorar la velocidad de desarrollo y facilitar el mantenimiento, reemplazando las hojas de estilo tradicionales de React Native.
+*   **Optimizaciones de Rendimiento (Memoización)**: Se utilizaron técnicas de memoización (`React.memo`, `useMemo`, `useCallback`) para prevenir re-renderizados innecesarios en componentes complejos y evitar cálculos costosos en cada render, asegurando la fluidez de la aplicación.
+
+### Problemas Detectados y Soluciones
+
+
+*   **Mala Configuración de React Query**: Se detectó que el `QueryClient` se instanciaba *dentro* del componente raíz. Esto provocaba que el cliente (y su caché) se reinicializaran en cada renderizado, rompiendo la persistencia de datos y causando re-fetchs innecesarios. Además, la configuración por defecto `enabled: false` impedía el funcionamiento declarativo de la librería. **Solución**: Se movió la instancia fuera del ciclo de vida de los componentes (singleton) y se habilitaron las queries por defecto (`enabled: true` implícito). **Pros**: Esto permite aprovechar el caching automático, la deduplicación de requests y simplifica el código al no requerir disparar los fetchs manualmente.
+*   **Procesamiento Costoso en UI Thread**: La implementación anterior transformaba el estado global completo (`Object.values(events)`), lo ordenaba (`Array.sort`) y creaba nuevas instancias de `Date` en *cada renderizado* del componente de lista. Esto bloqueaba el thread de UI a medida que crecía el historial de chat. **Solución**: La migración a **React Query** eliminó este cuello de botella, ya que los datos se recuperan paginados y estructurados desde la API. Se eliminó el ordenamiento costoso en el cliente para el historial completo, delegando el ordenamiento al backend y memoizando las transformaciones necesarias para la visualización.
+*   **Abuso de Selectores Redux (Factory Selectors)**: Componentes como `Message` y `Regular` utilizaban selectores dinámicos (`getChatEventPropertyById`) que retornaban una *nueva referencia de función* en cada renderizado. Esto impedía que `react-redux` memoizara los valores correctamente, forzando re-renders costosos en cada mensaje de la lista ante cualquier cambio en el store, incluso si los datos del mensaje no cambiaban. **Solución**: La eliminación de Redux a favor de pasar datos por props (proveyéndolos desde el `Query` en el padre) eliminó esta complejidad y sobrecarga de procesamiento, asegurando que solo los componentes que realmente cambian se re-rendericen.
+
+### Posibles Mejoras (Next Steps)
+
+*   **Testing**: Implementar tests unitarios (Jest) y de integración (Detox) para asegurar la estabilidad flujos como Login y Chat.
+*   **Manejo de Errores UX**: Mejorar el feedback visual ante errores de red.
+*   **Migración a FlashList**: Reemplazar `FlatList` por `Shopify FlashList` para mejorar drásticamente el performance de renderizado en listas largas.
+
