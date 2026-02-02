@@ -25,9 +25,24 @@ export default function Chat() {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   const messages = useMemo(() => {
-    return (
-      data?.pages.flatMap((page: any) => page.elements ?? page) ?? []
-    );
+    const allMessages =
+      data?.pages.flatMap((page: any) => page.elements ?? page) ?? [];
+
+    /**
+     * Deduplicate messages by ID.
+     * This is necessary because new messages are added optimistically (or via socket) to the top,
+     * which shifts the offset of subsequent messages in the database.
+     * When fetching the next page using offset-based pagination, we might receive messages
+     * that we already have (the ones that were pushed down by the new message), causing duplicate keys.
+     */
+    const uniqueMessagesMap = new Map();
+    allMessages.forEach((msg: any) => {
+      if (!uniqueMessagesMap.has(msg.id)) {
+        uniqueMessagesMap.set(msg.id, msg);
+      }
+    });
+
+    return Array.from(uniqueMessagesMap.values());
   }, [data]);
 
 
