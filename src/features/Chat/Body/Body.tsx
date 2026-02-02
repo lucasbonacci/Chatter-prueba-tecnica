@@ -12,7 +12,7 @@ interface BodyProps {
 function Body({ events, onLoadMore, isLoadingMore }: BodyProps) {
   const renderItem = React.useCallback(
     ({ item }: { item: MessageType }) => (
-      <Message key={item.id} message={item} />
+      <Message message={item} />
     ),
     []
   );
