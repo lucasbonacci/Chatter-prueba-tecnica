@@ -21,32 +21,30 @@ import SocketProvider from "./socketProvider";
 
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      enabled: true,
+    },
+    mutations: {
+      onError: (e) => {
+        const error = e as BaseError;
 
-  const defaultOnError = (error: BaseError) => {
-    if (error) {
-      const { status, message } = error;
-      if (status === HttpStatusCode.UNAUTHORIZED) {
-        return AuthService.clearAuth();
-      }
+        if (error?.status === HttpStatusCode.UNAUTHORIZED) {
+          return AuthService.clearAuth();
+        }
 
-      NotificationService.show(message || "An unexpected error occurred");
-    }
-  };
-
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        enabled: true,
-      },
-      mutations: {
-        onError: (e) => {
-          defaultOnError(e as BaseError);
-        },
+        NotificationService.show(
+          error?.message || "An unexpected error occurred"
+        );
       },
     },
-  });
+  },
+});
+
+
+export default function RootLayout() {
+  const colorScheme = useColorScheme();
 
   return (
     <QueryClientProvider client={queryClient}>
