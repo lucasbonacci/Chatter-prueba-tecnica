@@ -10,39 +10,47 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SendMessageResponse } from "../../../api/domain/chat/chat.types";
+import { Icon } from "../../../components/Icon/Icon";
 import { ThemedView } from "../../../components/ThemedView/ThemedView";
+import { Color } from "../../../constants/colors";
 import { useSendImageMessage } from "../../../hooks/useSendImageMessage";
-import { setAddEvent, setMessageInput } from "../../../redux/chat";
-import { getMessageInput } from "../../../redux/chat/chat.selector";
-import { useAppDispatch, useAppSelector } from "../../../redux/hooks";
+import { useSendTextMessage } from "../../../hooks/useSendMessage";
 import CameraModal from "./CameraModal";
-import Send from "./Send";
 
 function Footer() {
   const insets = useSafeAreaInsets();
-
-  const dispatch = useAppDispatch();
-
-  const message = useAppSelector(getMessageInput);
+  const [message, setMessage] = useState("");
 
   const [actionSheetVisible, setActionSheetVisible] = useState(false);
   const [cameraVisible, setCameraVisible] = useState(false);
+
   const { mutate: sendImage } = useSendImageMessage();
+  const { mutate: sendMessage } = useSendTextMessage();
+
+  const hasText = (message ?? "").trim().length > 0;
+  const sendIconColor = hasText ? Color.PRIMARY_500 : "#ccc";
 
   const onChangeText = useCallback((text: string) => {
-    dispatch(setMessageInput(text));
+    setMessage(text);
   }, []);
 
   const handleSendImage = useCallback(
     (image: { uri: string; type: string; name: string }) => {
-      sendImage(image, {
-        onSuccess: (r: SendMessageResponse) => {
-          dispatch(setAddEvent(r.data));
-        },
-      });
+      sendImage(image);
     },
-    []
+    [sendImage]
   );
+
+
+  const handleSendText = useCallback(() => {
+    if (!hasText) return;
+
+    sendMessage(message, {
+      onSuccess: (r: SendMessageResponse) => {
+        setMessage("");
+      }
+    });
+  }, [hasText, message, sendMessage]);
 
   const openCamera = () => {
     setActionSheetVisible(false);
@@ -100,7 +108,9 @@ function Footer() {
         scrollEnabled={true}
       />
 
-      <Send />
+      <View onTouchEnd={handleSendText}>
+        <Icon name="send.fill" size={24} color={sendIconColor} />
+      </View>
 
       <Modal
         visible={actionSheetVisible}

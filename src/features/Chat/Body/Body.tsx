@@ -1,20 +1,19 @@
 import React from "react";
 import { ActivityIndicator, FlatList, ImageBackground, View } from "react-native";
-import { getSortedChatEvents } from "../../../redux/chat/chat.selector";
-import { useAppSelector } from "../../../redux/hooks";
+import { Message as MessageType } from "../../../api/domain/chat/chat.types";
 import Message from "./Message/Message";
 
 interface BodyProps {
+  events: MessageType[];
   onLoadMore: () => void;
   isLoadingMore: boolean;
 }
 
-function Body({ onLoadMore, isLoadingMore }: BodyProps) {
-  const events = useAppSelector(getSortedChatEvents);
-
-
+function Body({ events, onLoadMore, isLoadingMore }: BodyProps) {
   const renderItem = React.useCallback(
-    ({ item }: { item: any }) => <Message key={item.id} id={item.id} />,
+    ({ item }: { item: MessageType }) => (
+      <Message key={item.id} message={item} />
+    ),
     []
   );
 

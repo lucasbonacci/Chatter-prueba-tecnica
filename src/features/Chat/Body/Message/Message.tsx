@@ -1,22 +1,15 @@
 import React from "react";
-
 import { View } from "react-native";
 import * as MessageView from "../../../../components/MessageView/MessageView";
-import { getChatEventPropertyById } from "../../../../redux/chat/chat.selector";
-import { useAppSelector } from "../../../../redux/hooks";
 import ImageLayout from "./Layout/Image";
 import Regular from "./Layout/Regular";
 import { MessageProvider } from "./Provider";
 import { MessageProps } from "./types";
 
 function Message(props: MessageProps) {
-  const { id } = props;
+  const { message } = props;
 
-  const isAutoResponse = useAppSelector(
-    getChatEventPropertyById(id, "isAutoResponse")
-  );
-
-  const timestamp = useAppSelector(getChatEventPropertyById(id, "timestamp"));
+  const { isAutoResponse, timestamp, type, id } = message;
 
   const isReceived = !!isAutoResponse;
 
@@ -25,11 +18,9 @@ function Message(props: MessageProps) {
     [timestamp]
   );
 
-  const type = useAppSelector(getChatEventPropertyById(id, "type"));
-
   return (
-    <MessageProvider id={id}>
-      <MessageView.Root isReceived={isReceived}>
+    <MessageProvider message={message}>
+      <MessageView.Root key={id} isReceived={isReceived}>
         <View className="px-[6px] w-full content-start">
           {type === "image" ? <ImageLayout /> : <Regular />}
         </View>

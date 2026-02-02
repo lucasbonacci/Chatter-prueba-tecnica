@@ -1,7 +1,8 @@
 import { createContext, ReactNode, useContext } from "react";
+import { Message } from "../../../../api/domain/chat/chat.types";
 
 interface MessageContextType {
-  id: string;
+  message: Message;
 }
 
 const MessageContext = createContext<MessageContextType | null>(null);
@@ -15,13 +16,13 @@ export const useMessageContext = () => {
 };
 
 interface MessageProviderProps {
-  id: string;
+  message: Message;
   children: ReactNode;
 }
 
-export function MessageProvider({ id, children }: MessageProviderProps) {
+export function MessageProvider({ message, children }: MessageProviderProps) {
   const contextValue: MessageContextType = {
-    id,
+    message,
   };
 
   return (

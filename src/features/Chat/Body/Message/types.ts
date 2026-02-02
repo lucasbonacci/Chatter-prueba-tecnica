@@ -1,3 +1,5 @@
+import { Message } from "../../../../api/domain/chat/chat.types";
+
 export interface MessageProps {
-  id: string;
+  message: Message;
 }
