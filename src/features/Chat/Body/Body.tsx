@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { ActivityIndicator, FlatList, ImageBackground, View } from "react-native";
 import { Message as MessageType } from "../../../api/domain/chat/chat.types";
 import Message from "./Message/Message";
@@ -10,7 +10,23 @@ interface BodyProps {
 }
 
 function Body({ events, onLoadMore, isLoadingMore }: BodyProps) {
-  const renderItem = React.useCallback(
+  const flatListRef = useRef<FlatList>(null);
+  const latestMessageId = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (events.length > 0) {
+      const newestMessage = events[0];
+
+      if (
+        newestMessage.id !== latestMessageId.current
+      ) {
+        flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+        latestMessageId.current = newestMessage.id;
+      }
+    }
+  }, [events]);
+
+  const renderItem = useCallback(
     ({ item }: { item: MessageType }) => (
       <Message message={item} />
     ),
@@ -24,6 +40,7 @@ function Body({ events, onLoadMore, isLoadingMore }: BodyProps) {
       resizeMode="repeat"
     >
       <FlatList
+        ref={flatListRef}
         data={events}
         renderItem={renderItem}
         keyExtractor={(item) => item.id.toString()}
