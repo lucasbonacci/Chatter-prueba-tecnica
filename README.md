@@ -158,9 +158,10 @@ Desde el equipo de Torem te deseamos mucha suerte! 🍀
 *   **Procesamiento Costoso en UI Thread**: La implementación anterior transformaba el estado global completo (`Object.values(events)`), lo ordenaba (`Array.sort`) y creaba nuevas instancias de `Date` en *cada renderizado* del componente de lista. Esto bloqueaba el thread de UI a medida que crecía el historial de chat. **Solución**: La migración a **React Query** eliminó este cuello de botella, ya que los datos se recuperan paginados y estructurados desde la API. Se eliminó el ordenamiento costoso en el cliente para el historial completo, delegando el ordenamiento al backend y memoizando las transformaciones necesarias para la visualización.
 *   **Abuso de Selectores Redux (Factory Selectors)**: Componentes como `Message` y `Regular` utilizaban selectores dinámicos (`getChatEventPropertyById`) que retornaban una *nueva referencia de función* en cada renderizado. Esto impedía que `react-redux` memoizara los valores correctamente, forzando re-renders costosos en cada mensaje de la lista ante cualquier cambio en el store, incluso si los datos del mensaje no cambiaban. **Solución**: La eliminación de Redux a favor de pasar datos por props (proveyéndolos desde el `Query` en el padre) eliminó esta complejidad y sobrecarga de procesamiento, asegurando que solo los componentes que realmente cambian se re-rendericen.
 
-### Posibles Mejoras (Next Steps)
+### Posibles Mejoras 
 
 *   **Testing**: Implementar tests unitarios (Jest) y de integración (Detox) para asegurar la estabilidad flujos como Login y Chat.
 *   **Manejo de Errores UX**: Mejorar el feedback visual ante errores de red.
 *   **Migración a FlashList**: Reemplazar `FlatList` por `Shopify FlashList` para mejorar drásticamente el performance de renderizado en listas largas.
+*   **Simplificación de API**: Refactorizar la capa de API para eliminar la complejidad de los repositorios genéricos y la herencia excesiva, adoptando un enfoque más funcional y simple.
 
