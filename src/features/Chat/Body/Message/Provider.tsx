@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext } from "react";
+import { createContext, ReactNode, useContext, useMemo } from "react";
 import { Message } from "../../../../api/domain/chat/chat.types";
 
 interface MessageContextType {
@@ -21,9 +21,12 @@ interface MessageProviderProps {
 }
 
 export function MessageProvider({ message, children }: MessageProviderProps) {
-  const contextValue: MessageContextType = {
-    message,
-  };
+  const contextValue: MessageContextType = useMemo(
+    () => ({
+      message,
+    }),
+    [message]
+  );
 
   return (
     <MessageContext.Provider value={contextValue}>
