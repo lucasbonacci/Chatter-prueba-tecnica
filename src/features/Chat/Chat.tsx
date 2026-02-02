@@ -1,6 +1,5 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { KeyboardAvoidingView, Platform, Text } from "react-native";
-
 import { ThemedView } from "../../components/ThemedView/ThemedView";
 import { useGetEvents } from "../../hooks/useGetEvents";
 import Body from "./Body/Body";
@@ -25,10 +24,12 @@ export default function Chat() {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const messages =
-    data?.pages.flatMap((page: any) => {
-      return page.elements || page;
-    }) || [];
+  const messages = useMemo(() => {
+    return (
+      data?.pages.flatMap((page: any) => page.elements ?? page) ?? []
+    );
+  }, [data]);
+
 
   return (
     <ThemedView className="flex-1">
@@ -46,9 +47,10 @@ export default function Chat() {
             isLoadingMore={false}
           />
         )}
-        {isError && (
-          // @ts-ignore
-          <Text style={{ color: 'red', textAlign: 'center', marginTop: 20 }}>Error: {error?.message} {JSON.stringify(error)}</Text>
+        {isError && error instanceof Error && (
+          <Text className="mt-5 text-center text-red-500">
+            Error: {error.message}
+          </Text>
         )}
 
         {isLoading ? (
